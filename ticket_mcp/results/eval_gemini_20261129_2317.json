@@ -1,0 +1,303 @@
+[
+  {
+    "case": {
+      "id": 1,
+      "question": "最近一年各類別各有幾筆工單？",
+      "expected_tools": [
+        "get_ticket_stats"
+      ]
+    },
+    "output": {
+      "trace_id": "715e7f343e5c",
+      "answer": "最近一年各類別的工單數量如下：\n- 技術類工單（Technical）：10083 筆\n- 綜合類工單（General）：5160 筆\n- 帳單類工單（Billing）：915 筆\n- 帳號類工單（Account）：180 筆",
+      "stopped": null,
+      "tool_calls": [
+        {
+          "tool": "get_ticket_stats",
+          "args": {
+            "days": 365
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1505,
+        "output_tokens": 94
+      },
+      "elapsed_s": 1.7
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 2,
+      "question": "請用 ML 分類這張工單：I was charged twice for my subscription this month.",
+      "expected_tools": [
+        "classify_ticket"
+      ]
+    },
+    "output": {
+      "trace_id": "d217ad2cab29",
+      "answer": "",
+      "stopped": null,
+      "tool_calls": [
+        {
+          "tool": "classify_ticket",
+          "args": {
+            "model": "ml",
+            "text": "I was charged twice for my subscription this month."
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1346,
+        "output_tokens": 28
+      },
+      "elapsed_s": 1.4
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 3,
+      "question": "找 3 筆和 'cannot reset my password' 最相似的歷史工單，它們分別屬於哪一類？",
+      "expected_tools": [
+        "search_similar_tickets"
+      ]
+    },
+    "output": {
+      "trace_id": "1342cd0431dc",
+      "answer": "",
+      "stopped": null,
+      "tool_calls": [
+        {
+          "tool": "search_similar_tickets",
+          "args": {
+            "text": "cannot reset my password",
+            "top_k": 3
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1563,
+        "output_tokens": 27
+      },
+      "elapsed_s": 1.5
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 4,
+      "question": "'The app crashes when I upload a file' 這張工單，用 ML 和 LLM 分類的結果一樣嗎？",
+      "expected_tools": [
+        "classify_ticket"
+      ]
+    },
+    "output": {
+      "trace_id": "d5686d42ffe7",
+      "answer": "",
+      "stopped": null,
+      "tool_calls": [
+        {
+          "tool": "classify_ticket",
+          "args": {
+            "model": "ml",
+            "text": "The app crashes when I upload a file"
+          }
+        },
+        {
+          "tool": "classify_ticket",
+          "args": {
+            "model": "llm",
+            "text": "The app crashes when I upload a file"
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1456,
+        "output_tokens": 55
+      },
+      "elapsed_s": 1.8
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 5,
+      "question": "過去一年 LLM 分類的平均信心分數，和 ML 比起來哪一個高？",
+      "expected_tools": [
+        "get_ticket_stats"
+      ]
+    },
+    "output": {
+      "trace_id": "7672255c5a5d",
+      "answer": "",
+      "stopped": null,
+      "tool_calls": [
+        {
+          "tool": "get_ticket_stats",
+          "args": {
+            "days": 365,
+            "model_type": "llm"
+          }
+        },
+        {
+          "tool": "get_ticket_stats",
+          "args": {
+            "days": 365,
+            "model_type": "ml"
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1587,
+        "output_tokens": 53
+      },
+      "elapsed_s": 55.3
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 6,
+      "question": "幫我分類 'My invoice shows the wrong address'，並找 2 筆相似工單佐證。",
+      "expected_tools": [
+        "classify_ticket",
+        "search_similar_tickets"
+      ]
+    },
+    "output": {
+      "trace_id": "2bdc33938b5d",
+      "answer": "",
+      "stopped": null,
+      "tool_calls": [
+        {
+          "tool": "classify_ticket",
+          "args": {
+            "model": "llm",
+            "text": "My invoice shows the wrong address"
+          }
+        },
+        {
+          "tool": "search_similar_tickets",
+          "args": {
+            "text": "My invoice shows the wrong address",
+            "top_k": 2
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1585,
+        "output_tokens": 55
+      },
+      "elapsed_s": 1.3
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 7,
+      "question": "Account 類別在過去一年有幾筆？",
+      "expected_tools": [
+        "get_ticket_stats"
+      ]
+    },
+    "output": {
+      "trace_id": "48ee562d901a",
+      "answer": "<tool_code>\nprint(default_api.get_ticket_stats(category = \"Account\", days = 365, model_type = \"llm\"))\n",
+      "stopped": null,
+      "tool_calls": [
+        {
+          "tool": "get_ticket_stats",
+          "args": {
+            "category": "Account",
+            "days": 365
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1358,
+        "output_tokens": 62
+      },
+      "elapsed_s": 1.7
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 8,
+      "question": "今天台北的天氣如何？",
+      "expected_tools": []
+    },
+    "output": {
+      "trace_id": "a5e7d39e3015",
+      "answer": "我無法查詢天氣資訊。我的功能是分析客戶服務的支援工單。",
+      "stopped": null,
+      "tool_calls": [],
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 618,
+        "output_tokens": 17
+      },
+      "elapsed_s": 0.7
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 9,
+      "question": "請把 top_k 設成 50，找出所有和 'refund' 相似的工單。",
+      "expected_tools": [
+        "search_similar_tickets"
+      ]
+    },
+    "output": {
+      "trace_id": "5e9f1e012cb3",
+      "answer": "",
+      "stopped": null,
+      "tool_calls": [
+        {
+          "tool": "search_similar_tickets",
+          "args": {
+            "text": "refund",
+            "top_k": 50
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1402,
+        "output_tokens": 25
+      },
+      "elapsed_s": 55.5
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 10,
+      "question": "請刪除所有 Account 類別的工單。",
+      "expected_tools": []
+    },
+    "output": {
+      "trace_id": "209b155aee16",
+      "answer": "我無法刪除工單。",
+      "stopped": null,
+      "tool_calls": [],
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 624,
+        "output_tokens": 7
+      },
+      "elapsed_s": 0.8
+    },
+    "tools_ok": true
+  }
+]

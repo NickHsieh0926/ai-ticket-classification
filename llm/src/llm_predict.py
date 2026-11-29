@@ -86,7 +86,7 @@ async def _call_llm_with_retry(prompt: str, text: str, similar: list) -> dict:
             )
         _CIRCUIT["open"] = False
         _CIRCUIT["consecutive_429"] = 0
-        logger.info("Circuit HALF-OPEN：嘗試恢復")
+        logger.info("Circuit 冷卻結束：重置計數，恢復放行")
 
     for attempt in range(MAX_RETRIES):
         if _CIRCUIT["open"] and time.monotonic() < _CIRCUIT["open_until"]:

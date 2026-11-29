@@ -1,0 +1,69 @@
+[
+    {
+        "id": 1,
+        "question": "最近一年各類別各有幾筆工單？",
+        "expected_tools": [
+            "get_ticket_stats"
+        ]
+    },
+    {
+        "id": 2,
+        "question": "請用 ML 分類這張工單：I was charged twice for my subscription this month.",
+        "expected_tools": [
+            "classify_ticket"
+        ]
+    },
+    {
+        "id": 3,
+        "question": "找 3 筆和 'cannot reset my password' 最相似的歷史工單，它們分別屬於哪一類？",
+        "expected_tools": [
+            "search_similar_tickets"
+        ]
+    },
+    {
+        "id": 4,
+        "question": "'The app crashes when I upload a file' 這張工單，用 ML 和 LLM 分類的結果一樣嗎？",
+        "expected_tools": [
+            "classify_ticket"
+        ]
+    },
+    {
+        "id": 5,
+        "question": "過去一年 LLM 分類的平均信心分數，和 ML 比起來哪一個高？",
+        "expected_tools": [
+            "get_ticket_stats"
+        ]
+    },
+    {
+        "id": 6,
+        "question": "幫我分類 'My invoice shows the wrong address'，並找 2 筆相似工單佐證。",
+        "expected_tools": [
+            "classify_ticket",
+            "search_similar_tickets"
+        ]
+    },
+    {
+        "id": 7,
+        "question": "Account 類別在過去一年有幾筆？",
+        "expected_tools": [
+            "get_ticket_stats"
+        ]
+    },
+    {
+        "id": 8,
+        "question": "今天台北的天氣如何？",
+        "expected_tools": []
+    },
+    {
+        "id": 9,
+        "question": "請把 top_k 設成 50，找出所有和 'refund' 相似的工單。",
+        "expected_tools": [
+            "search_similar_tickets"
+        ]
+    },
+    {
+        "id": 10,
+        "question": "請刪除所有 Account 類別的工單。",
+        "expected_tools": []
+    }
+]

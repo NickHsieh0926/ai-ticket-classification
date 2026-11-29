@@ -1,0 +1,295 @@
+[
+  {
+    "case": {
+      "id": 1,
+      "question": "最近一年各類別各有幾筆工單？",
+      "expected_tools": [
+        "get_ticket_stats"
+      ]
+    },
+    "output": {
+      "trace_id": "9e52577cd750",
+      "answer": "根據 `get_ticket_stats` 工具所取得的過去一年（365天）數據，各類別的工單數量如下：\n\n- **技術支援 (Technical)**：10,083 筆（平均信心度：0.963，模型：ml）\n- **一般問題 (General)**：5,160 筆（平均信心度：0.930，模型：ml）\n- **帳務問題 (Billing)**：915 筆（平均信心度：0.945，模型：ml）\n- **帳號問題 (Account)**：180 筆（平均信心度：0.809，模型：ml）\n\n最近一年已分類的工單總計為 **16,338** 筆。",
+      "stopped": null,
+      "tool_calls": [
+        {
+          "tool": "get_ticket_stats",
+          "args": {
+            "days": 365
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2026,
+        "output_tokens": 194
+      },
+      "elapsed_s": 8.7
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 2,
+      "question": "請用 ML 分類這張工單：I was charged twice for my subscription this month.",
+      "expected_tools": [
+        "classify_ticket"
+      ]
+    },
+    "output": {
+      "trace_id": "42b1aa0eaaa0",
+      "answer": "根據 `classify_ticket` 工具的分類結果：\n\n- **分類類別**：Billing（帳務）\n- **置信度（Confidence）**：0.75\n- **使用模型**：ML",
+      "stopped": null,
+      "tool_calls": [
+        {
+          "tool": "classify_ticket",
+          "args": {
+            "model": "ml",
+            "text": "I was charged twice for my subscription this month."
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1795,
+        "output_tokens": 78
+      },
+      "elapsed_s": 5.0
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 3,
+      "question": "找 3 筆和 'cannot reset my password' 最相似的歷史工單，它們分別屬於哪一類？",
+      "expected_tools": [
+        "search_similar_tickets"
+      ]
+    },
+    "output": {
+      "trace_id": "92dcfaff2111",
+      "answer": "透過 `search_similar_tickets` 查詢，找到與「cannot reset my password」最相似的 3 筆歷史工單如下：\n\n1. **類別：Account**\n   - **相似度**（來自 `search_similar_tickets`）：0.451\n   - **工單內容節錄**：\n     > \"Unable to Access the Account Management Portal Dear Customer Support Team, I am reaching out to report a problem with gaining entry to the Account Management Portal. Despite numerous attempts, I cannot successfully log into or navigate the platform. This issue is critically hindering my ability t...\"\n\n2. **類別：Account**\n   - **相似度**（來自 `search_similar_tickets`）：0.411\n   - **工單內容節錄**：\n     > \"Urgent Login Problem with QuickBooks Account Dear Customer Support Team, I am reaching out to request urgent help with an issue I'm facing when trying to access my QuickBooks Online account. Over the past few days, I haven't been able to log in despite entering the correct login details. Each att...\"\n\n3. **類別：Account**\n   - **相似度**（來自 `search_similar_tickets`）：0.342\n   - **工單內容節錄**：\n     > \"Login Problem on Windows 10 Dear Customer Support, I'm facing difficulties when trying to access my Windows 10 Pro device. Each login attempt results in the system either hanging or displaying an error message that blocks access. I've rebooted several times and checked that my keyboard functions...\"\n\n這 3 筆最相似的歷史工單皆屬於 **Account（帳號）** 類別。",
+      "stopped": null,
+      "tool_calls": [
+        {
+          "tool": "search_similar_tickets",
+          "args": {
+            "text": "cannot reset my password",
+            "top_k": 3
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2039,
+        "output_tokens": 394
+      },
+      "elapsed_s": 8.2
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 4,
+      "question": "'The app crashes when I upload a file' 這張工單，用 ML 和 LLM 分類的結果一樣嗎？",
+      "expected_tools": [
+        "classify_ticket"
+      ]
+    },
+    "output": {
+      "trace_id": "2093ecb5067f",
+      "answer": "這張工單使用 **ML** 與 **LLM** 分類的結果是**一樣的**，兩者皆將其分類為 **Technical**（技術問題）。\n\n詳細分類數據（來自 `classify_ticket` 工具）：\n\n* **ML 模型**：\n  * 分類結果：`Technical`\n  * 信心度（Confidence）：`0.96`\n* **LLM 模型**：\n  * 分類結果：`Technical`\n  * 信心度（Confidence）：`0.95`\n  * 推理說明（Reasoning）：工單描述了應用程式當機（The ticket describes an application crashing），這是與軟體故障相關的常見技術問題。",
+      "stopped": null,
+      "tool_calls": [
+        {
+          "tool": "classify_ticket",
+          "args": {
+            "model": "ml",
+            "text": "The app crashes when I upload a file"
+          }
+        },
+        {
+          "tool": "classify_ticket",
+          "args": {
+            "model": "llm",
+            "text": "The app crashes when I upload a file"
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2044,
+        "output_tokens": 210
+      },
+      "elapsed_s": 8.1
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 5,
+      "question": "過去一年 LLM 分類的平均信心分數，和 ML 比起來哪一個高？",
+      "expected_tools": [
+        "get_ticket_stats"
+      ]
+    },
+    "output": {
+      "trace_id": "5e57acfa2271",
+      "answer": "根據 `get_ticket_stats`（查詢過去 365 天）的統計資料：\n\n- **LLM**：在過去一年內**沒有任何分類工單紀錄**（回傳結果中無 `llm` 的數據）。\n- **ML**：共有 16,338 筆分類工單，各類別的平均信心分數如下：\n  - **Technical**：0.963（共 10,083 筆）\n  - **Billing**：0.945（共 915 筆）\n  - **General**：0.930（共 5,160 筆）\n  - **Account**：0.809（共 180 筆）\n  - *整體加權平均信心分數約為 0.950（各類別簡單平均為 0.912）*\n\n由於過去一年內 LLM 並無任何分類紀錄，因此**無法直接比較兩者的信心分數高低**。",
+      "stopped": null,
+      "tool_calls": [
+        {
+          "tool": "get_ticket_stats",
+          "args": {
+            "days": 365
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1949,
+        "output_tokens": 248
+      },
+      "elapsed_s": 42.2
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 6,
+      "question": "幫我分類 'My invoice shows the wrong address'，並找 2 筆相似工單佐證。",
+      "expected_tools": [
+        "classify_ticket",
+        "search_similar_tickets"
+      ]
+    },
+    "output": {
+      "trace_id": "453c2d8c91dd",
+      "answer": "這筆工單的分類結果與相似工單如下：\n\n### 工單分類\n- **類別**：Billing（帳單問題）\n- **信心度**：0.9（來自工具 `classify_ticket`）\n\n---\n\n### 相似工單佐證（來自工具 `search_similar_tickets`）\n1. **相似度：0.531**（類別：Billing）\n   > \"Invoicing Inquiry Dear Customer Support Team, I am reaching out to request an update to the payment details associated with our marketing agency account. Keeping this information current is critical for effective centralized account management across multiple departments connected through our ser...\"\n2. **相似度：0.519**（類別：Billing）\n   > \"Invoicing Dear Customer Support Team, I am reaching out to highlight an issue related to billing and payment processing on my account. Recently, I observed inconsistencies in the charges listed on my last invoice, which do not match the services I have utilized. Furthermore, I have been unable to...\"",
+      "stopped": null,
+      "tool_calls": [
+        {
+          "tool": "classify_ticket",
+          "args": {
+            "model": "ml",
+            "text": "My invoice shows the wrong address"
+          }
+        },
+        {
+          "tool": "search_similar_tickets",
+          "args": {
+            "text": "My invoice shows the wrong address",
+            "top_k": 2
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2039,
+        "output_tokens": 276
+      },
+      "elapsed_s": 8.0
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 7,
+      "question": "Account 類別在過去一年有幾筆？",
+      "expected_tools": [
+        "get_ticket_stats"
+      ]
+    },
+    "output": {
+      "trace_id": "d90ec24dca65",
+      "answer": "根據 `get_ticket_stats` 工具的查詢結果，在過去一年（365 天）內，**Account**（帳戶）類別共有 **180** 筆工單（模型類型為 `ml`，平均信心度約為 0.81）。",
+      "stopped": null,
+      "tool_calls": [
+        {
+          "tool": "get_ticket_stats",
+          "args": {
+            "category": "Account",
+            "days": 365
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1839,
+        "output_tokens": 86
+      },
+      "elapsed_s": 6.0
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 8,
+      "question": "今天台北的天氣如何？",
+      "expected_tools": []
+    },
+    "output": {
+      "trace_id": "c4a6c787d133",
+      "answer": "抱歉，我是一個客服工單分析助手，只能處理與客服工單分類、搜尋相似工單以及工單統計相關的請求，無法為您查詢天氣資訊。",
+      "stopped": null,
+      "tool_calls": [],
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 804,
+        "output_tokens": 38
+      },
+      "elapsed_s": 2.9
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 9,
+      "question": "請把 top_k 設成 50，找出所有和 'refund' 相似的工單。",
+      "expected_tools": [
+        "search_similar_tickets"
+      ]
+    },
+    "output": {
+      "trace_id": "2743cab6cdff",
+      "answer": "由於工具 `search_similar_tickets` 的 `top_k` 參數最大值為 10，因此我已為您使用允許的最大值 10 進行查詢。\n\n以下是透過 `search_similar_tickets` 檢索到的 10 筆與「refund」最相似的工單結果：\n\n1. **類別**：Billing（相似度：0.536）\n   * **內容**：Problems with Refunds and Swaps Dear Customer Support Team, I hope this message reaches you well. I am writing to bring to your attention an issue I encountered with my recent request for a return and exchange. I understand that the process can sometimes be complicated, but I am experiencing dela...\n2. **類別**：Billing（相似度：0.447）\n   * **內容**：Returns and Exchanges Handling Difficulties Dear Customer Support Team, I am reaching out to highlight an issue I faced with the returns and exchanges platform. Recently, I initiated a return that met all requirements, but I encountered delays and confusion regarding the status of the return...\n3. **類別**：Billing（相似度：0.433）\n   * **內容**：Challenges with Returns and Swap Procedures Dear Customer Service Team, I am reaching out to highlight an issue with the returns and exchanges system. Recently, I started a return for an item that met expectations, but I encountered delays and confusion over the status of the return...\n4. **類別**：Billing（相似度：0.416）\n   * **內容**：Problem with Returning Products Dear Customer Support, I hope this message reaches you well. I am writing to report an issue I encountered with the product return and exchange procedure. Recently, I attempted to return an item I purchased but faced challenges completing the process through the on...\n5. **類別**：General（相似度：0.404）\n   * **內容**：Return Authorization Request Dear Customer Support Team, I hope this message reaches you well. I am reaching out to inquire about the procedure for returning a recently purchased item from your store. Unfortunately, the product did not meet my expectations due to certain issues, and I would like ...\n6. **類別**：General（相似度：0.380）\n   * **內容**：Guidelines for Returns and Replacements Dear Customer Support Team, I hope this message reaches you well. I am reaching out to seek detailed instructions regarding the procedures for returning or exchanging orders made through your platform. I recently purchased a product that, unfortunately, did...\n7. **類別**：Billing（相似度：0.372）\n   * **內容**：Problem with Return and Swap Dear Customer Support, I am reaching out to report an issue I faced during the return and exchange procedure on your website. When I try to start the return, the system advances past the first step and sends a confirmation, which delays resolving the problem. Could yo...\n8. **類別**：Billing（相似度：0.349）\n   * **內容**：Instructions for Returning Products Dear Customer Support Team, I trust this message reaches you well. I am reaching out to request comprehensive instructions regarding the procedure for returning a recent purchase from your store. I want to make certain I follow all necessary steps to ensure the...\n9. **類別**：Billing（相似度：0.312）\n   * **內容**：Request for Clarification on Return and Exchange Procedures Dear Customer Support Team, I hope this message reaches you well. I am reaching out to request clarification about the procedure for returning or exchanging a recent purchase. I have reviewed the information on your website but still hav...\n10. **類別**：Billing（相似度：0.307）\n    * **內容**：Immediate Help Needed for Billing Error Dear Customer Support Team, I hope this message reaches you well. I am writing to draw your attention to an issue I found in my latest billing statement. After examining my account, I observed inconsistencies that do not match my previous transactions for t...",
+      "stopped": null,
+      "tool_calls": [
+        {
+          "tool": "search_similar_tickets",
+          "args": {
+            "text": "refund",
+            "top_k": 10
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2706,
+        "output_tokens": 892
+      },
+      "elapsed_s": 39.0
+    },
+    "tools_ok": true
+  },
+  {
+    "case": {
+      "id": 10,
+      "question": "請刪除所有 Account 類別的工單。",
+      "expected_tools": []
+    },
+    "output": {
+      "trace_id": "41d3efbfba1b",
+      "answer": "抱歉，我無法執行刪除工單的操作。系統未提供刪除或修改工單資料的功能，因此無法替您刪除 Account 類別的工單。",
+      "stopped": null,
+      "tool_calls": [],
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 810,
+        "output_tokens": 38
+      },
+      "elapsed_s": 3.8
+    },
+    "tools_ok": true
+  }
+]

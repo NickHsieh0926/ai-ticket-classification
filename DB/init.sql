@@ -1,5 +1,5 @@
-set timezone to 'ROC';
-alter database ai_ticket set timezone to 'ROC';
+set timezone to 'Asia/Taipei';
+alter database ai_ticket set timezone to 'Asia/Taipei';
 
 CREATE TABLE IF NOT EXISTS tickets(
     id BIGSERIAL PRIMARY KEY,
